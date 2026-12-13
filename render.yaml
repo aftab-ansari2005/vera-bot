@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: vera-bot
+    runtime: python
+    plan: free
+    buildCommand: "echo no dependencies"
+    startCommand: "python server.py"
+    healthCheckPath: /v1/healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      - key: VERA_CONTACT_EMAIL
+        sync: false
